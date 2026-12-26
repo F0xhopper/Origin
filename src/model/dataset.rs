@@ -31,7 +31,7 @@ impl Dataset {
                 return Err(AppError::EmptyChain(w.id.clone()));
             }
         }
-        words.sort_by(|a, b| a.headword.to_lowercase().cmp(&b.headword.to_lowercase()));
+        words.sort_by_key(|w| w.headword.to_lowercase());
         Ok(Self { words })
     }
 

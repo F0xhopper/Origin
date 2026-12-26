@@ -47,7 +47,11 @@ pub fn draw(f: &mut Frame, app: &mut App, area: Rect) {
 
     app.geom.tree = area;
     app.geom.tree_offset = offset;
-    app.geom.node_step = if area.height >= TREE_ROWS { step as u16 } else { 0 };
+    app.geom.node_step = if area.height >= TREE_ROWS {
+        step as u16
+    } else {
+        0
+    };
 
     if area.height < TREE_ROWS || area.width < node_w as u16 {
         let hint = Paragraph::new(Line::from(Span::styled(
@@ -79,8 +83,7 @@ fn build_rows(
     let depth = word.depth();
     let mut row: [Vec<Span>; 3] = Default::default();
 
-    for i in offset..end {
-        let layer = &word.chain[i];
+    for (i, layer) in word.chain.iter().enumerate().take(end).skip(offset) {
         let ratio = if depth <= 1 {
             0.0
         } else {

@@ -155,12 +155,12 @@ impl App {
                 self.update(Action::Move(1))
             }
             MouseEventKind::ScrollUp | MouseEventKind::ScrollLeft => self.update(Action::Move(-1)),
-            MouseEventKind::Down(_) => {
-                if self.geom.node_step > 0 && hit(self.geom.tree, ev.column, ev.row) {
-                    let col = (ev.column - self.geom.tree.x) / self.geom.node_step;
-                    let stage = self.geom.tree_offset + col as usize;
-                    self.update(Action::SelectStage(stage));
-                }
+            MouseEventKind::Down(_)
+                if self.geom.node_step > 0 && hit(self.geom.tree, ev.column, ev.row) =>
+            {
+                let col = (ev.column - self.geom.tree.x) / self.geom.node_step;
+                let stage = self.geom.tree_offset + col as usize;
+                self.update(Action::SelectStage(stage));
             }
             _ => {}
         }
